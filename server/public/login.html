@@ -39,10 +39,10 @@
     <div class="shadow"></div>
     <div class="pop">
       <div class="beat">
-        <model-viewer id="bean" src="assets/ziarno.glb" alt="Czarne ziarno kawy z graffiti"
-          camera-controls disable-zoom disable-pan auto-rotate auto-rotate-delay="0" rotation-per-second="20deg"
+        <model-viewer id="bean" src="assets/ziarno.glb" alt="Czarne ziarno kawy z polskim graffiti"
+          camera-controls disable-zoom disable-pan
           interaction-prompt="none" camera-orbit="20deg 78deg auto" field-of-view="24deg" interpolation-decay="120"
-          environment-image="neutral" exposure="1.05" shadow-intensity="0" touch-action="pan-y"></model-viewer>
+          environment-image="neutral" exposure="1" shadow-intensity="0" touch-action="pan-y"></model-viewer>
       </div>
     </div>
   </div>
@@ -84,15 +84,17 @@
       <label class="rise" style="--i:4">E-mail
         <input id="regEmail" type="email" placeholder="jonasz@przyklad.pl" autocomplete="email">
       </label>
-      <div class="row2 rise" style="--i:5">
-        <label>Hasło <input id="regPassword" type="password" placeholder="min. 8 znaków" autocomplete="new-password"></label>
-        <label>Powtórz <input id="regPassword2" type="password" placeholder="••••••••" autocomplete="new-password"></label>
-      </div>
-      <button class="btn primary rise" style="--i:6" type="submit">Załóż konto</button>
+      <label class="rise" style="--i:5">Hasło <span class="hint">min. 8 znaków</span>
+        <input id="regPassword" type="password" placeholder="••••••••" autocomplete="new-password">
+      </label>
+      <label class="rise" style="--i:6">Powtórz hasło
+        <input id="regPassword2" type="password" placeholder="••••••••" autocomplete="new-password">
+      </label>
+      <button class="btn primary rise" style="--i:7" type="submit">Załóż konto</button>
       <div class="msg" role="status"></div>
       <details hidden><summary>Odpowiedź serwera (podgląd dla programisty)</summary><pre></pre></details>
     </form>
-    <p class="bottom rise" style="--i:7">Masz już konto? <a href="#login" data-go="login">Zaloguj się</a></p>
+    <p class="bottom rise" style="--i:8">Masz już konto? <a href="#login" data-go="login">Zaloguj się</a></p>
   </section>
 </div>
 
