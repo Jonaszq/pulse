@@ -1,16 +1,49 @@
 # Do zrobienia
 
-## Modele 3D opiekunów
+## Kierunek wizualny (ustalony 2026-11-30)
 
-Pięć postaci-opiekunów. Szkice 2D są w Figmie (strona „Stoper (MVP)", plansza `Opiekunowie v2 · różne postacie`):
-https://www.figma.com/design/R5pIGRtCgD2pVRCKVhBo5h/?node-id=36-147
+- Element główny: **czarne ziarno kawy 3D z graffiti** (PULS, ENERGY, FLOW, GRIND…), bijące w rytmie „pum pum – przerwa”.
+  Kawa i puls = stały rytm dnia.
+- Paleta **„Espresso nocą”**: ciemne tło `#120A06`, bursztynowa poświata `#D2702E` / `#F0B26A`, rdza `#7A2C17`,
+  tekst `#F7ECDF`, akcent i przyciski `#F2A65A`. Szklane kafelki z rozmyciem, dużo pustej przestrzeni.
+- Bez tęczowych efektów RGB. Maskotki 3D (Sowa, Turbo, Mruczek, Ośmiorka, Bzyk) — **porzucone**.
+- Model: `assets/ziarno/ziarno.glb` (kopia w `server/public/assets/`), źródło w Blenderze: `Documents\ziarno_kawy\ziarno_kawy.blend`.
 
-Każdy model ma być słodki i animowalny: osobne części (oczy, łapki/skrzydła/macki, akcesoria), żeby dało się animować mruganie, machanie, oddychanie. Paleta każdej postaci jest kawowa, każda w innym odcieniu.
+## Zrobione
 
-- [ ] **Sowa** (sowa) — mocha `#9A6540`: złote okulary, ołówek
-- [ ] **Turbo** (szybkie auto, wzorowane na Dodge Challengerze) — espresso `#6B4630`: długa maska, kremowe pasy wyścigowe, oczy w szybie, dym z wydechu
-- [ ] **Mruczek** (kot) — latte `#C9A57F`: książka w łapkach, ogon
-- [ ] **Ośmiorka** (ośmiornica) — kakao `#A8766A`: gitara, opaska, nutki
-- [ ] **Bzyk** (pszczoła) — karmel `#D99A4A`: okulary, laptop, skrzydła
+- [x] Ekran startowy + logowanie + rejestracja z ziarnem 3D i animacjami przejść (`server/public/login.html`, `auth.css`, `auth.js`)
+- [x] `register.html` przekierowuje na `login.html#register`
+- [x] Ukryte wymuszanie animacji: `?animacje=1` / `?animacje=0` albo potrójne kliknięcie w logo
 
-Do ustalenia: który opiekun do czego, narzędzie (Blender / Spline), format eksportu do apki (np. glTF/GLB), animacje (idle, mruganie, radość, śpi).
+## Logowanie i konto
+
+- [ ] Przetestować udaną rejestrację i udane logowanie (testy były tylko na błędach)
+- [ ] Zapisać token po zalogowaniu i przenieść użytkownika dalej (teraz tylko komunikat „Zalogowano!”)
+- [ ] Wylogowanie w interfejsie (`POST /logout` już jest na serwerze)
+- [ ] Reset hasła („Nie pamiętasz hasła?” to na razie atrapa)
+- [ ] Ukryć podgląd odpowiedzi serwera (`<details>`) przed wersją dla ludzi
+
+## Ziarno 3D
+
+- [ ] Obrazek zastępczy (poster) na czas ładowania modelu i gdy WebGL nie działa — najpierw nowy render `ziarno_render.png` (obecny jest ze starej wersji ziarna)
+- [ ] `model-viewer` i fonty pobrać lokalnie, żeby apka działała bez internetu
+- [ ] Sprawdzić płynność na słabszym telefonie (model 568 KB, Draco + WebP)
+- [ ] Blender: usunąć pomocniczy obiekt `Ziarno_export` (ukryty, służy do eksportu) albo zostawić do kolejnych eksportów
+
+## Reszta ekranów w nowym stylu
+
+- [ ] Stoper — wybór aktywności
+- [ ] Stoper — trwa sesja (ziarno albo jego puls jako tarcza?)
+- [ ] Historia sesji
+- [ ] Nowa aktywność
+- [ ] Szklane kafelki w sekcjach — max 2–3 na ekran, żeby nie osaczały
+
+## Figma
+
+- [ ] Przenieść nowe ekrany do Figmy (plan Starter szybko wyczerpuje limit wywołań MCP)
+- [ ] Do decyzji: usunąć planszę „Opiekunowie v2” i archiwalne ziarno v1 (z tęczą)?
+
+## Repo
+
+- [ ] Pull request z gałęzi `nowy-ekran-logowania` do `main`
+- [ ] Do decyzji: czy trzymać w repo `assets/ziarno/v1/` i tekstury źródłowe (ok. 13 MB)
