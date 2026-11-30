@@ -22,29 +22,10 @@ $('.logo').addEventListener('click', (e) => {
   replayAnim(pop, 'kick'); // ziarno „podskakuje” na znak, że zadziałało
 });
 
-// ---------- 1c. Ziarno kołysze się bruzdą do nas ----------
-// Zamiast kręcić się w kółko (wtedy połowę czasu widać gładki tył i ziarno wygląda jak jajko),
-// ziarno buja się na boki, cały czas pokazując bruzdę. Przy przejściach robi pełny obrót (spin).
-let spin = 0;            // pełne obroty dodane przy przejściach (w radianach)
-let userUntil = 0;       // do kiedy nie ruszamy ziarna, bo kręci nim użytkownik
-const BASE = 20 * Math.PI / 180, SWAY = 0.6, SPEED = 0.6;   // środek, wychylenie (rad), tempo
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-  && !document.documentElement.classList.contains('force-motion');
-bean.addEventListener('pointerdown', () => { userUntil = Infinity; });
-window.addEventListener('pointerup', () => { if (userUntil === Infinity) userUntil = performance.now() + 2500; });
-function sway(t) {
-  if (t > userUntil) {
-    const s = calm() ? 0 : Math.sin(t / 1000 * SPEED) * SWAY;
-    bean.cameraOrbit = `${BASE + spin + s}rad 78deg auto`;
-  }
-  requestAnimationFrame(sway);
-}
-requestAnimationFrame(sway);
-
 // ---------- 2. Wysokość sceny z ziarnem ----------
 // Ziarno dostaje tyle miejsca, ile zostaje nad dolną częścią (przyciski albo formularz).
 const MAX_STAGE = { welcome: 520, login: 290, register: 200 };
-const MIN_STAGE = 90;
+const MIN_STAGE = 110;
 
 function fitStage() {
   const state = screen.dataset.state;
@@ -69,7 +50,11 @@ function setState(to, { animate = true } = {}) {
     document.querySelectorAll('.shock, .flash').forEach((el) => replayAnim(el));
     replayAnim(pop, 'kick');
     // pełny obrót: w przód przy wejściu w formularz, w tył przy powrocie
-    spin += Math.PI * 2 * (to === 'welcome' ? -1 : 1);
+    if (bean.getCameraOrbit) {
+      const o = bean.getCameraOrbit();
+      const dir = to === 'welcome' ? -1 : 1;
+      bean.cameraOrbit = `${o.theta + Math.PI * 2 * dir}rad ${o.phi}rad auto`;
+    }
   }
 
   screen.dataset.state = to;
