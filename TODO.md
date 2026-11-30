@@ -2,7 +2,7 @@
 
 ## Kierunek wizualny (ustalony 2026-11-30)
 
-- Element główny: **czarne ziarno kawy 3D z graffiti** (od 2026-11-30 po polsku: PULS, RYTM, ENERGIA, KAWA, POBUDKA, TEMPO…), bijące w rytmie „pum pum – przerwa”.
+- Element główny: **czarne ziarno kawy 3D z graffiti** (PULS, ENERGY, FLOW, GRIND…), bijące w rytmie „pum pum – przerwa”.
   Kawa i puls = stały rytm dnia.
 - Paleta **„Espresso nocą”**: ciemne tło `#120A06`, bursztynowa poświata `#D2702E` / `#F0B26A`, rdza `#7A2C17`,
   tekst `#F7ECDF`, akcent i przyciski `#F2A65A`. Szklane kafelki z rozmyciem, dużo pustej przestrzeni.
@@ -28,7 +28,6 @@
 - [ ] Obrazek zastępczy (poster) na czas ładowania modelu i gdy WebGL nie działa — najpierw nowy render `ziarno_render.png` (obecny jest ze starej wersji ziarna)
 - [ ] `model-viewer` i fonty pobrać lokalnie, żeby apka działała bez internetu
 - [ ] Sprawdzić płynność na słabszym telefonie (model 568 KB, Draco + WebP)
-- [ ] Blender: podpiąć nowe tekstury z polskimi napisami (`assets/ziarno/ziarno_*.png`), żeby kolejny eksport ich nie nadpisał
 - [ ] Blender: usunąć pomocniczy obiekt `Ziarno_export` (ukryty, służy do eksportu) albo zostawić do kolejnych eksportów
 
 ## Reszta ekranów w nowym stylu
